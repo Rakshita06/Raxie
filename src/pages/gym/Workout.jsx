@@ -45,7 +45,7 @@ export default function Workout({
       <LogBar category={category} dateStr={dateStr} loggedCategory={loggedCategory} absLogged={absLogged} onSet={onSet} />
       <div className="card">
         <span className="field-label">
-          {isAbs ? "Your exercises, weights & time" : "Your exercises & latest weights"}
+          Your exercises, weights &amp; time <span style={{ textTransform: "none", fontWeight: 600 }}>(minutes optional)</span>
         </span>
         {exercises.length ? (
           exercises.map((ex, i) => (
@@ -53,15 +53,13 @@ export default function Workout({
               <span className="txt">{ex.name}</span>
               <NumberInput value={ex.weight} placeholder="kg" label="Weight in kg" onCommit={(v) => onSetWeight(i, v)} />
               <span className="unit">kg</span>
-              {isAbs && (
-                <NumberInput
-                  value={ex.minutes === undefined ? "" : ex.minutes}
-                  placeholder="min"
-                  label="Duration in minutes"
-                  onCommit={(v) => onSetMinutes(i, v)}
-                />
-              )}
-              {isAbs && <span className="unit">min</span>}
+              <NumberInput
+                value={ex.minutes === undefined ? "" : ex.minutes}
+                placeholder="min"
+                label="Duration in minutes (optional)"
+                onCommit={(v) => onSetMinutes(i, v)}
+              />
+              <span className="unit">min</span>
               <button className="btn-icon" aria-label={`Delete ${ex.name}`} onClick={() => onDelete(i)}>✕</button>
             </div>
           ))
@@ -91,20 +89,18 @@ export default function Workout({
             onChange={(e) => setWeight(e.target.value)}
             onKeyDown={onEnter}
           />
-          {isAbs && (
-            <input
-              className="input weight-input"
-              type="number"
-              inputMode="decimal"
-              step="any"
-              min="0"
-              placeholder="min"
-              aria-label="Duration in minutes"
-              value={minutes}
-              onChange={(e) => setMinutes(e.target.value)}
-              onKeyDown={onEnter}
-            />
-          )}
+          <input
+            className="input weight-input"
+            type="number"
+            inputMode="decimal"
+            step="any"
+            min="0"
+            placeholder="min (opt.)"
+            aria-label="Duration in minutes (optional)"
+            value={minutes}
+            onChange={(e) => setMinutes(e.target.value)}
+            onKeyDown={onEnter}
+          />
         </div>
         <div style={{ textAlign: "right" }}>
           <button className="btn btn-primary" onClick={submit}>Add exercise</button>

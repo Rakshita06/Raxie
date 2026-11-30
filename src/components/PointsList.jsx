@@ -19,7 +19,7 @@ export default function PointsList({ points, onAdd, onUpdate, onDelete, placehol
         </p>
       ) : (
         points.map((p, i) => (
-          <div className="point-item" key={i}>
+          <div className="point-item" key={`${i}-${p}`}>
             <span className="bullet">•</span>
             <input
               className="txt-input"

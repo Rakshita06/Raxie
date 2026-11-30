@@ -15,6 +15,14 @@ export default function MySpace({ myspaceData, mutateMyspace }) {
     setHeading("");
   }
   const removeSection = (i) => update((s) => s.filter((_, idx) => idx !== i));
+  const moveSection = (i, delta) =>
+    update((s) => {
+      const j = i + delta;
+      if (j < 0 || j >= s.length) return s;
+      const next = [...s];
+      [next[i], next[j]] = [next[j], next[i]];
+      return next;
+    });
   const renameSection = (i, name) =>
     update((s) => s.map((sec, idx) => (idx === i ? { ...sec, heading: name || "Untitled" } : sec)));
   const updatePoints = (i, fn) =>
@@ -42,7 +50,7 @@ export default function MySpace({ myspaceData, mutateMyspace }) {
       </div>
       {sections.length ? (
         sections.map((sec, i) => (
-          <div className="card" key={i}>
+          <div className="card" key={`${i}-${sec.heading}`}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <input
                 className="txt-input"
@@ -58,7 +66,16 @@ export default function MySpace({ myspaceData, mutateMyspace }) {
                   if (e.target.value !== sec.heading) renameSection(i, e.target.value);
                 }}
               />
-              <button className="btn-icon" onClick={() => removeSection(i)}>✕</button>
+              <button className="btn-icon" disabled={i === 0} aria-label="Move heading up" onClick={() => moveSection(i, -1)}>↑</button>
+              <button
+                className="btn-icon"
+                disabled={i === sections.length - 1}
+                aria-label="Move heading down"
+                onClick={() => moveSection(i, 1)}
+              >
+                ↓
+              </button>
+              <button className="btn-icon" aria-label="Delete heading" onClick={() => removeSection(i)}>✕</button>
             </div>
             <div className="divider" />
             <PointsList

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { today } from "../lib/dates";
 import {
-  ABS_GOAL, GYM_GOAL, lastAbsDay, lastTrained, monthAbsCount, monthGymCounts, normalizeGym,
+  ABS_GOAL, GYM_GOAL, RUNNING, RUN_GOAL_KM, lastAbsDay, lastRunDay, lastTrained, monthAbsCount, monthGymCounts,
+  monthRunKm, monthRuns, normalizeGym,
 } from "../lib/gym";
 import GymOverview from "./gym/GymOverview";
 import RestDay from "./gym/RestDay";
+import Running from "./gym/Running";
 import Workout from "./gym/Workout";
 
 export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
@@ -14,6 +16,8 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
   const counts = monthGymCounts(gym.log, year, month);
   const absCount = monthAbsCount(gym.absDays, year, month);
   const absLogged = !!gym.absDays[selectedDate];
+  const runKm = monthRunKm(gym.runs, year, month);
+  const runLogged = gym.runs[selectedDate] !== undefined;
   const loggedCategory = gym.log[selectedDate];
   const isToday = selectedDate === today().str;
 
@@ -52,6 +56,26 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       );
   }
 
+  function saveRun(rawKm) {
+    const text = String(rawKm).trim();
+    const km = Number(text);
+    if (text === "" || Number.isNaN(km) || km <= 0) {
+      toast("Enter the distance in km (more than 0)");
+      return;
+    }
+    edit((g) => {
+      g.runs[selectedDate] = km;
+    });
+    toast(`Run saved 🏃‍♀️ ${monthRunKm({ ...gym.runs, [selectedDate]: km }, year, month)} / ${RUN_GOAL_KM} km this month`);
+  }
+
+  function deleteRun(date) {
+    edit((g) => {
+      delete g.runs[date];
+    });
+    toast("Run removed");
+  }
+
   function addExercise(rawName, rawWeight, rawMinutes) {
     const name = rawName.trim();
     if (!name) return false;
@@ -65,8 +89,7 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       toast(`${name} is already in your list — edit its weight instead`);
       return false;
     }
-    const hasMinutes =
-      category === "Abs" && rawMinutes !== undefined && String(rawMinutes).trim() !== "" && !Number.isNaN(Number(rawMinutes));
+    const hasMinutes = rawMinutes !== undefined && String(rawMinutes).trim() !== "" && !Number.isNaN(Number(rawMinutes));
     edit((g) => {
       g.exercises[category].push({ name, weight, ...(hasMinutes ? { minutes: Number(rawMinutes) } : {}) });
     });
@@ -105,6 +128,8 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
         absLogged={absLogged}
         counts={counts}
         absCount={absCount}
+        runKm={runKm}
+        runLogged={runLogged}
         onChoose={setCategory}
       />
     );
@@ -117,6 +142,20 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
         isToday={isToday}
         onBack={() => setCategory(null)}
         onSet={setLogged}
+      />
+    );
+  }
+  if (category === RUNNING) {
+    return (
+      <Running
+        dateStr={selectedDate}
+        runs={gym.runs}
+        monthKm={runKm}
+        monthRuns={monthRuns(gym.runs, year, month)}
+        lastRun={lastRunDay(gym.runs, selectedDate)}
+        onBack={() => setCategory(null)}
+        onSave={saveRun}
+        onDelete={deleteRun}
       />
     );
   }

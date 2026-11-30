@@ -1,8 +1,8 @@
 import { MONTHS, today } from "../lib/dates";
-import { ABS_GOAL, GYM_GOAL } from "../lib/gym";
+import { ABS_GOAL, GYM_GOAL, RUN_GOAL_KM } from "../lib/gym";
 
 export default function Home({
-  username, gymTotal, absTotal, selectedDate,
+  username, gymTotal, absTotal, runKm, selectedDate,
   onShiftDate, onSetDate, onToday, onNavigate, onOpenJournal, onOpenWeekly,
 }) {
   const now = today();
@@ -24,11 +24,10 @@ export default function Home({
     {
       icon: "🏋️",
       title: isToday ? "Today's Gym Entry" : `${short} ${d} Gym`,
-      sub: `${short}: ${gymTotal} / ${GYM_GOAL} gym · ${absTotal} / ${ABS_GOAL} abs`,
+      sub: `${short}: ${gymTotal} / ${GYM_GOAL} gym · ${absTotal} / ${ABS_GOAL} abs · ${runKm} / ${RUN_GOAL_KM} km run`,
       onClick: () => onNavigate("gym"),
     },
     { icon: "💰", title: "Money Management", sub: "Track this month's spends", onClick: () => onNavigate("money") },
-    { icon: "✅", title: "To-Do List", sub: "Things with no deadline", onClick: () => onNavigate("todos") },
   ];
 
   return (
@@ -45,8 +44,6 @@ export default function Home({
             type="date"
             className="input"
             value={selectedDate}
-            min="2025-01-01"
-            max="2027-12-31"
             onChange={(e) => onSetDate(e.target.value)}
           />
           <button className="btn-icon" onClick={() => onShiftDate(1)}>▶</button>

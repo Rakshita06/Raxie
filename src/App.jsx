@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import AuthScreen from "./components/AuthScreen";
+import BackButton from "./components/BackButton";
+import OfflineBanner from "./components/OfflineBanner";
 import Sidebar from "./components/Sidebar";
 import { useToast } from "./components/Toast";
 import { useAuth } from "./hooks/useAuth";
 import { useUserData } from "./hooks/useUserData";
 import { addDays, today, weekStart } from "./lib/dates";
-import { monthAbsCount, monthGymCounts, normalizeGym } from "./lib/gym";
+import { monthAbsCount, monthGymCounts, monthRunKm, normalizeGym } from "./lib/gym";
 import { rolloverTodos } from "./lib/todos";
 import Admin from "./pages/Admin";
 import Gym from "./pages/Gym";
@@ -23,14 +25,13 @@ import YearlyPlanning from "./pages/YearlyPlanning";
 import YearlyReflection from "./pages/YearlyReflection";
 
 const NOW = today();
-const MIN_YEAR = 2025;
-const MAX_YEAR = 2027;
 
 export default function App() {
   const { user, initializing, authError, setAuthError, authBusy, signUp, signIn, signOut } = useAuth();
   const toast = useToast();
 
-  const [view, setView] = useState("home");
+  const [view, setViewRaw] = useState("home");
+  const [history, setHistory] = useState([]); // previously visited views, most recent last
   const [navOpen, setNavOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState(NOW.str);
   const [month, setMonth] = useState(NOW.m);
@@ -62,6 +63,18 @@ export default function App() {
     setMonth(m);
   }, []);
 
+  /** Go to a view, remembering the current one so "← Back" can return to it. */
+  const setView = (id) => {
+    if (id === view) return;
+    setHistory((h) => [...h, view]);
+    setViewRaw(id);
+  };
+  const goBack = () => {
+    const prev = history[history.length - 1] || "home";
+    setHistory((h) => h.slice(0, -1));
+    setViewRaw(prev);
+    setNavOpen(false);
+  };
   const navigate = (id) => {
     setView(id);
     setNavOpen(false);
@@ -81,10 +94,8 @@ export default function App() {
     let y = year;
     if (m < 1) { m = 12; y--; }
     if (m > 12) { m = 1; y++; }
-    if (y >= MIN_YEAR && y <= MAX_YEAR) {
-      setMonth(m);
-      setYear(y);
-    }
+    setMonth(m);
+    setYear(y);
   };
 
   function enterAdminView(id, name) {
@@ -101,7 +112,8 @@ export default function App() {
   }
   async function logout() {
     await signOut();
-    setView("home");
+    setViewRaw("home");
+    setHistory([]);
     setViewingId(null);
     setViewingName(null);
   }
@@ -129,6 +141,7 @@ export default function App() {
   const gym = normalizeGym(data.gym);
   const gymTotal = monthGymCounts(gym.log, selYear, selMonth).total;
   const absTotal = monthAbsCount(gym.absDays, selYear, selMonth);
+  const runKm = monthRunKm(gym.runs, selYear, selMonth);
 
   function renderView() {
     switch (view) {
@@ -138,6 +151,7 @@ export default function App() {
             username={user.username}
             gymTotal={gymTotal}
             absTotal={absTotal}
+            runKm={runKm}
             selectedDate={selectedDate}
             onShiftDate={shiftDate}
             onSetDate={setDate}
@@ -219,6 +233,7 @@ export default function App() {
 
   return (
     <div className="shell">
+      <OfflineBanner />
       <Sidebar
         view={view}
         onNavigate={navigate}
@@ -241,6 +256,7 @@ export default function App() {
               <button className="btn btn-primary btn-sm" onClick={exitAdminView}>Exit</button>
             </div>
           )}
+          {view !== "home" && <BackButton onBack={goBack} />}
           {renderView()}
         </div>
       </main>

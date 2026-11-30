@@ -1,4 +1,4 @@
-import { MONTHS, YEARS } from "../lib/dates";
+import { MONTHS, yearOptions } from "../lib/dates";
 
 export default function MonthNav({ month, year, onMonth, onYear, withArrows, onShift }) {
   return (
@@ -12,7 +12,7 @@ export default function MonthNav({ month, year, onMonth, onYear, withArrows, onS
         ))}
       </select>
       <select className="select" value={year} onChange={(e) => onYear(Number(e.target.value))}>
-        {YEARS.map((y) => (
+        {yearOptions(year).map((y) => (
           <option key={y} value={y}>{y}</option>
         ))}
       </select>

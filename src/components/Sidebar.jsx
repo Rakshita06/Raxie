@@ -2,6 +2,7 @@ import logo from "../assets/logo.png";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", icon: "🏡" },
+  { id: "todos", label: "To-Do List", icon: "✅" },
   { id: "monthly", label: "Month at a Glance", icon: "🗓️" },
   { id: "yearly-cal", label: "Yearly Calendar", icon: "📅" },
   { id: "yearly-plan", label: "Yearly Planning", icon: "🎯" },
@@ -15,10 +16,10 @@ export default function Sidebar({ view, onNavigate, onAdmin, onLogout, username,
       <button className="hamburger-btn" onClick={onOpen} aria-label="Open menu">☰</button>
       <div className={`sidebar-backdrop ${navOpen ? "show" : ""}`} onClick={onClose} />
       <aside className={`sidebar ${navOpen ? "open" : ""}`}>
-        <div className="brand">
+        <button className="brand" onClick={() => onNavigate("home")} aria-label="Go to home">
           <img className="brand-logo" src={logo} alt="" />
           <span>Raxie</span>
-        </div>
+        </button>
         <div className="user-chip">Hi, {username}! {isAdmin ? "👑" : ""}</div>
         {NAV_ITEMS.map((n) => (
           <button

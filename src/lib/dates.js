@@ -3,7 +3,12 @@ export const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-export const YEARS = [2025, 2026, 2027];
+/** Years offered in month/year dropdowns; always includes the selected year. */
+export function yearOptions(selected) {
+  const from = Math.min(2020, selected);
+  const to = Math.max(2040, selected);
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+}
 
 export const pad2 = (n) => String(n).padStart(2, "0");
 export const dateStr = (y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`;

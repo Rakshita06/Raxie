@@ -11,8 +11,26 @@ reflection, yearly planning & bucket list, gym tracker, money tracker, and a fre
 npm install
 cp .env.example .env     # fill in your Supabase URL and publishable key
 npm run dev              # http://localhost:5173
+npm run dev:mock         # http://localhost:5174 with an in-browser fake backend (no Supabase needed)
 npm run build            # production build in dist/
 ```
+
+### Testing with a dummy user (no real database)
+
+`npm run dev:mock` swaps Supabase for an in-browser fake (`src/data/mockClient.js`, data kept in localStorage,
+excluded from production builds). Seeded test accounts live in `src/data/mockSeed.js`
+(`dummy_user`, and `dummy_admin` for the Admin screen); sign-up also works.
+
+## Installing on your phone (PWA)
+
+Raxie is an installable PWA: manifest + icons (`public/icons/`), a service worker that caches the app itself
+(so it opens instantly and offline), self-hosted fonts, safe-area handling and an offline banner.
+Supabase requests are never cached, so data always comes from the network.
+
+1. Deploy `dist/` over **HTTPS** (e.g. Vercel/Netlify/Cloudflare Pages) - service workers and installing require it.
+2. Open the site on your phone: **Android/Chrome** -> menu -> *Install app*; **iPhone/Safari** -> Share -> *Add to Home Screen*.
+
+Offline you can open the app and the offline banner appears, but changes cannot be saved until you reconnect.
 
 ## Project layout
 

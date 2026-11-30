@@ -1,6 +1,10 @@
 export const MUSCLE_GROUPS = ["Back & Biceps", "Chest & Triceps", "Shoulders", "Quads & Calves", "Glutes & Hamstrings"];
 export const EXERCISE_CATEGORIES = [...MUSCLE_GROUPS, "Abs"];
-export const ALL_CATEGORIES = [...EXERCISE_CATEGORIES, "Rest Day"];
+export const RUNNING = "Running";
+export const RUN_GOAL_KM = 15;
+/** Cards shown on the gym screen, in order. Running has its own km counter; Rest Day is never counted. */
+export const GRID_CATEGORIES = [...EXERCISE_CATEGORIES, RUNNING, "Rest Day"];
+export const ALL_CATEGORIES = GRID_CATEGORIES;
 export const GYM_GOAL = 15;
 export const GROUP_GOAL = 3;
 export const ABS_GOAL = 20;
@@ -9,7 +13,8 @@ const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 const LEGACY_PR = /^(.+?)\s*[—–-]\s*(\d+(?:\.\d+)?)\s*kgs?$/i;
 
 /**
- * Normalises the stored gym document into { exercises, log, absDays }.
+ * Normalises the stored gym document into { exercises, log, absDays, runs }.
+ * `runs` maps YYYY-MM-DD -> kilometres run that day.
  * Also migrates the legacy shape ({ "2026-01-01": { category, prs: ["Curl — 12 kg"] } }).
  */
 export function normalizeGym(raw) {
@@ -17,7 +22,14 @@ export function normalizeGym(raw) {
   EXERCISE_CATEGORIES.forEach((c) => (exercises[c] = []));
   const log = {};
   const absDays = {};
+  const runs = {};
   const src = raw && typeof raw === "object" ? raw : {};
+  if (src.runs && typeof src.runs === "object") {
+    Object.keys(src.runs).forEach((d) => {
+      const km = Number(src.runs[d]);
+      if (DATE_KEY.test(d) && km > 0) runs[d] = km;
+    });
+  }
 
   if (src.exercises && typeof src.exercises === "object") {
     EXERCISE_CATEGORIES.forEach((c) => {
@@ -36,7 +48,7 @@ export function normalizeGym(raw) {
         if (src.absDays[d]) absDays[d] = true;
       });
     }
-    return { exercises, log, absDays };
+    return { exercises, log, absDays, runs };
   }
 
   // Legacy per-date format.
@@ -61,7 +73,7 @@ export function normalizeGym(raw) {
         }
       });
     });
-  return { exercises, log, absDays };
+  return { exercises, log, absDays, runs };
 }
 
 /** Most recent logged date before `beforeDate` for a given category. */
@@ -109,4 +121,45 @@ export function goalStatus(count, year, month, now, goal = GYM_GOAL) {
     return `${remaining} to go · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left`;
   }
   return `${remaining} to go`;
+}
+
+// ---- Running (separate km counter) -------------------------------------
+const round1 = (n) => Math.round(n * 100) / 100; // keep up to 2 decimals (e.g. 7.25 km)
+
+/** Total km run in a month. */
+export function monthRunKm(runs, year, month) {
+  const prefix = `${year}-${String(month).padStart(2, "0")}-`;
+  return round1(
+    Object.keys(runs || {})
+      .filter((d) => d.startsWith(prefix))
+      .reduce((sum, d) => sum + (Number(runs[d]) || 0), 0),
+  );
+}
+
+/** Runs in a month as [{date, km}], newest first. */
+export function monthRuns(runs, year, month) {
+  const prefix = `${year}-${String(month).padStart(2, "0")}-`;
+  return Object.keys(runs || {})
+    .filter((d) => d.startsWith(prefix))
+    .sort()
+    .reverse()
+    .map((date) => ({ date, km: runs[date] }));
+}
+
+export function lastRunDay(runs, beforeDate) {
+  const dates = Object.keys(runs || {})
+    .filter((d) => d < beforeDate)
+    .sort();
+  return dates.length ? dates[dates.length - 1] : null;
+}
+
+export function runGoalStatus(km, year, month, now, goal = RUN_GOAL_KM) {
+  if (km >= goal) return "Goal reached 🎉";
+  if (year < now.y || (year === now.y && month < now.m)) return `Ended at ${km} km`;
+  const remaining = round1(goal - km);
+  if (year === now.y && month === now.m) {
+    const daysLeft = new Date(year, month, 0).getDate() - now.d + 1;
+    return `${remaining} km to go · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left`;
+  }
+  return `${remaining} km to go`;
 }
