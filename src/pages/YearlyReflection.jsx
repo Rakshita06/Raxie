@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import PageHeader from "../components/PageHeader";
 import YearTabs from "../components/YearTabs";
+import { ReflectionIcon, SaveIcon } from "../components/icons";
 
 const FIELDS = [
   { key: "wins", label: "Biggest wins" },
@@ -22,12 +23,12 @@ export default function YearlyReflection({ reflectYear, onYear, yreflectData, mu
 
   function save() {
     mutateYreflect((all) => ({ ...all, [reflectYear]: { ...form } }));
-    toast("Yearly reflection saved ✨");
+    toast("Yearly reflection saved");
   }
 
   return (
     <>
-      <PageHeader title="✨ Yearly Reflection">Summarize your growth and key memories from {reflectYear}.</PageHeader>
+      <PageHeader icon={ReflectionIcon} title="Yearly Reflection">Summarize your growth and key memories from {reflectYear}.</PageHeader>
       <YearTabs year={reflectYear} onChange={onYear} />
       <div className="card">
         {FIELDS.map((f) => (
@@ -42,7 +43,7 @@ export default function YearlyReflection({ reflectYear, onYear, yreflectData, mu
           </div>
         ))}
         <div style={{ marginTop: 12, textAlign: "right" }}>
-          <button className="btn btn-primary" onClick={save}>Save reflection ✨</button>
+          <button className="btn btn-primary with-icon" onClick={save}><SaveIcon size={16} strokeWidth={2} aria-hidden="true" /> Save reflection</button>
         </div>
       </div>
     </>

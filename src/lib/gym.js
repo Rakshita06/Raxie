@@ -113,7 +113,7 @@ export function monthAbsCount(absDays, year, month) {
 
 /** Human status line for a goal progress bar. */
 export function goalStatus(count, year, month, now, goal = GYM_GOAL) {
-  if (count >= goal) return "Goal reached 🎉";
+  if (count >= goal) return "Goal reached";
   if (year < now.y || (year === now.y && month < now.m)) return `Ended at ${count}`;
   const remaining = goal - count;
   if (year === now.y && month === now.m) {
@@ -154,7 +154,7 @@ export function lastRunDay(runs, beforeDate) {
 }
 
 export function runGoalStatus(km, year, month, now, goal = RUN_GOAL_KM) {
-  if (km >= goal) return "Goal reached 🎉";
+  if (km >= goal) return "Goal reached";
   if (year < now.y || (year === now.y && month < now.m)) return `Ended at ${km} km`;
   const remaining = round1(goal - km);
   if (year === now.y && month === now.m) {

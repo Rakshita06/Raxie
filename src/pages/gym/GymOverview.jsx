@@ -4,6 +4,7 @@ import {
   ABS_GOAL, GRID_CATEGORIES, GROUP_GOAL, GYM_GOAL, MUSCLE_GROUPS, RUNNING, RUN_GOAL_KM, goalStatus, runGoalStatus,
 } from "../../lib/gym";
 import { GYM_IMAGES } from "./images";
+import { CheckIcon, GymIcon } from "../../components/icons";
 
 function GymGoalCard({ year, month, counts }) {
   const pct = Math.min(100, Math.round((counts.total / GYM_GOAL) * 100));
@@ -40,7 +41,7 @@ function GymGoalCard({ year, month, counts }) {
                 />
               </div>
               <span className={`gym-group-num ${ok ? "ok" : ""}`}>
-                {n} / {GROUP_GOAL}{ok ? " ✓" : ""}
+                {n} / {GROUP_GOAL}{ok && <CheckIcon size={12} strokeWidth={3} aria-label="done" />}
               </span>
             </div>
           );
@@ -99,7 +100,7 @@ export default function GymOverview({ dateStr, loggedCategory, absLogged, counts
 
   return (
     <>
-      <PageHeader title="🏋️ Gym Entry">
+      <PageHeader icon={GymIcon} title="Gym Entry">
         {longLabel(dateStr)} — open a workout and tap “Mark as trained” to count it. Change the date from Home.
       </PageHeader>
       <GymGoalCard year={year} month={month} counts={counts} />
@@ -120,7 +121,7 @@ export default function GymOverview({ dateStr, loggedCategory, absLogged, counts
               <span className={`gym-count ${!isRest && count >= goal ? "ok" : ""}`}>
                 {isRest ? "not counted" : `${count} / ${goal}${isRun ? " km" : ""} this month`}
               </span>
-              {logged && <span className="gym-badge">✓ Logged</span>}
+              {logged && <span className="gym-badge with-icon"><CheckIcon size={12} strokeWidth={3} aria-hidden="true" /> Logged</span>}
             </button>
           );
         })}

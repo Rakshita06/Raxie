@@ -27,7 +27,7 @@ export function useUserData(userId, toast) {
       const { error } = await saveDoc(key, userId, doc);
       if (!error) return true;
       console.error("save error", key, error);
-      if (toast) toast("⚠️ Could not save — " + (error.message || "please try again."), true);
+      if (toast) toast("Could not save — " + (error.message || "please try again."), true);
       return false;
     },
     [userId, toast],

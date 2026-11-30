@@ -2,6 +2,7 @@ import { useState } from "react";
 import MonthNav from "../components/MonthNav";
 import PageHeader from "../components/PageHeader";
 import { MONTHS, daysInMonth, monthKey } from "../lib/dates";
+import { CheckIcon, CloseIcon, HabitIcon } from "../components/icons";
 
 export default function Habits({ month, year, onMonth, onYear, habitsData, mutateHabits }) {
   const key = monthKey(year, month);
@@ -41,7 +42,7 @@ export default function Habits({ month, year, onMonth, onYear, habitsData, mutat
 
   return (
     <>
-      <PageHeader title="🌱 Habit Tracker">
+      <PageHeader icon={HabitIcon} title="Habit Tracker">
         Monitor your routines for {MONTHS[month - 1]} {year}.
       </PageHeader>
       <div className="card">
@@ -77,11 +78,11 @@ export default function Habits({ month, year, onMonth, onYear, habitsData, mutat
                   <tr key={hi}>
                     <th className="hname">
                       {h.name}{" "}
-                      <button className="habit-del" onClick={() => removeHabit(hi)}>✕</button>
+                      <button className="habit-del" aria-label={`Delete ${h.name}`} onClick={() => removeHabit(hi)}><CloseIcon size={14} strokeWidth={2} aria-hidden="true" /></button>
                     </th>
                     {h.checks.map((c, di) => (
                       <td key={di}>
-                        <button className={`chk ${c ? "on" : ""}`} onClick={() => toggle(hi, di)}>{c ? "✓" : ""}</button>
+                        <button className={`chk ${c ? "on" : ""}`} onClick={() => toggle(hi, di)}>{c && <CheckIcon size={13} strokeWidth={3} aria-hidden="true" />}</button>
                       </td>
                     ))}
                   </tr>
@@ -90,7 +91,7 @@ export default function Habits({ month, year, onMonth, onYear, habitsData, mutat
             </table>
           </div>
         ) : (
-          <p className="section-sub">No habits added yet for this month. 🌿</p>
+          <p className="section-sub">No habits added yet for this month.</p>
         )}
       </div>
     </>

@@ -2,6 +2,7 @@ import MonthNav from "../components/MonthNav";
 import PageHeader from "../components/PageHeader";
 import PointsList from "../components/PointsList";
 import { MONTHS, monthKey } from "../lib/dates";
+import { MonthlyReflectionIcon } from "../components/icons";
 
 const SECTIONS = [
   { key: "well", label: "What went well?" },
@@ -23,7 +24,7 @@ export default function MonthlyReflection({ month, year, onMonth, onYear, mrefle
 
   return (
     <>
-      <PageHeader title="💭 Monthly Reflection">
+      <PageHeader icon={MonthlyReflectionIcon} title="Monthly Reflection">
         Review achievements and lessons from {MONTHS[month - 1]} {year}.
       </PageHeader>
       <div className="card">

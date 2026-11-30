@@ -2,6 +2,7 @@ import CheckList from "../components/CheckList";
 import PageHeader from "../components/PageHeader";
 import PointsList from "../components/PointsList";
 import YearTabs from "../components/YearTabs";
+import { BucketIcon, PlanningIcon } from "../components/icons";
 
 const EMPTY_YEAR = { notes: [], goals: [] };
 
@@ -18,14 +19,14 @@ export default function YearlyPlanning({ planYear, onYear, yplanData, bucketData
 
   return (
     <>
-      <PageHeader title="🎯 Yearly Planning">Outline your major goals and milestones for the year.</PageHeader>
+      <PageHeader icon={PlanningIcon} title="Yearly Planning">Outline your major goals and milestones for the year.</PageHeader>
       <YearTabs year={planYear} onChange={onYear} />
       <div className="card">
         <span className="field-label">Major goals &amp; milestones for {planYear}</span>
         <PointsList
           points={notes}
           placeholder="Add a goal or milestone…"
-          emptyText="No points yet — add your first one above. 🌟"
+          emptyText="No points yet — add your first one above."
           onAdd={(text) => updateYear((y) => ({ ...y, notes: [...(y.notes || []), text] }))}
           onUpdate={(i, text) =>
             updateYear((y) => {
@@ -41,7 +42,7 @@ export default function YearlyPlanning({ planYear, onYear, yplanData, bucketData
         <CheckList
           items={goals}
           placeholder="Add a goal or milestone…"
-          emptyText="No goals yet — add your first one above. 🌟"
+          emptyText="No goals yet — add your first one above."
           onAdd={(text) => updateYear((y) => ({ ...y, goals: [...(y.goals || []), { text, done: false }] }))}
           onToggle={(i) => updateYear((y) => ({ ...y, goals: toggleAt(y.goals, i) }))}
           onDelete={(i) => updateYear((y) => ({ ...y, goals: removeAt(y.goals, i) }))}
@@ -49,7 +50,7 @@ export default function YearlyPlanning({ planYear, onYear, yplanData, bucketData
       </div>
       <div className="card">
         <span className="field-label">
-          🎈 Bucket list{" "}
+          <span className="with-icon"><BucketIcon size={14} strokeWidth={2.2} aria-hidden="true" /> Bucket list</span>{" "}
           <span style={{ fontWeight: 600, color: "var(--ink-soft)", textTransform: "none" }}>
             — not tied to a specific year
           </span>
@@ -57,7 +58,7 @@ export default function YearlyPlanning({ planYear, onYear, yplanData, bucketData
         <CheckList
           items={bucket}
           placeholder="Something you want to do or become…"
-          emptyText="Your list is empty — dream a little above. 🌈"
+          emptyText="Your list is empty — dream a little above."
           onAdd={(text) => updateBucket((items) => [...items, { text, done: false }])}
           onToggle={(i) => updateBucket((items) => toggleAt(items, i))}
           onDelete={(i) => updateBucket((items) => removeAt(items, i))}

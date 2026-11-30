@@ -4,6 +4,7 @@ import { ABS_GOAL, GROUP_GOAL } from "../../lib/gym";
 import LogBar from "./LogBar";
 import NumberInput from "./NumberInput";
 import { GYM_IMAGES } from "./images";
+import { BackIcon, CloseIcon } from "../../components/icons";
 
 export default function Workout({
   category, dateStr, loggedCategory, absLogged, exercises, lastTrained, monthCount,
@@ -31,7 +32,7 @@ export default function Workout({
 
   return (
     <>
-      <button className="btn btn-ghost btn-sm" style={{ alignSelf: "flex-start" }} onClick={onBack}>← All workouts</button>
+      <button className="btn btn-ghost btn-sm with-icon" style={{ alignSelf: "flex-start" }} onClick={onBack}><BackIcon size={16} strokeWidth={2} aria-hidden="true" /> All workouts</button>
       <div className="gym-head">
         <span className="gym-thumb" aria-hidden="true" style={{ backgroundImage: `url(${GYM_IMAGES[category]})` }} />
         <div>
@@ -60,11 +61,11 @@ export default function Workout({
                 onCommit={(v) => onSetMinutes(i, v)}
               />
               <span className="unit">min</span>
-              <button className="btn-icon" aria-label={`Delete ${ex.name}`} onClick={() => onDelete(i)}>✕</button>
+              <button className="btn-icon" aria-label={`Delete ${ex.name}`} onClick={() => onDelete(i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
           ))
         ) : (
-          <p className="section-sub">No exercises yet for {category} — add your first one below. 💪</p>
+          <p className="section-sub">No exercises yet for {category} — add your first one below.</p>
         )}
 
         <div className="divider" />
@@ -95,7 +96,7 @@ export default function Workout({
             inputMode="decimal"
             step="any"
             min="0"
-            placeholder="min (opt.)"
+            placeholder="min"
             aria-label="Duration in minutes (optional)"
             value={minutes}
             onChange={(e) => setMinutes(e.target.value)}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import PageHeader from "../components/PageHeader";
 import PointsList from "../components/PointsList";
+import { CloseIcon, DownIcon, MySpaceIcon, UpIcon } from "../components/icons";
 
 export default function MySpace({ myspaceData, mutateMyspace }) {
   const sections = myspaceData.sections || [];
@@ -30,7 +31,7 @@ export default function MySpace({ myspaceData, mutateMyspace }) {
 
   return (
     <>
-      <PageHeader title="🪞 My Space">A flexible page — add your own headings and points.</PageHeader>
+      <PageHeader icon={MySpaceIcon} title="My Space">A flexible page — add your own headings and points.</PageHeader>
       <div className="card">
         <div className="list-add">
           <input
@@ -66,16 +67,16 @@ export default function MySpace({ myspaceData, mutateMyspace }) {
                   if (e.target.value !== sec.heading) renameSection(i, e.target.value);
                 }}
               />
-              <button className="btn-icon" disabled={i === 0} aria-label="Move heading up" onClick={() => moveSection(i, -1)}>↑</button>
+              <button className="btn-icon" disabled={i === 0} aria-label="Move heading up" onClick={() => moveSection(i, -1)}><UpIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
               <button
                 className="btn-icon"
                 disabled={i === sections.length - 1}
                 aria-label="Move heading down"
                 onClick={() => moveSection(i, 1)}
               >
-                ↓
+                <DownIcon size={16} strokeWidth={2} aria-hidden="true" />
               </button>
-              <button className="btn-icon" aria-label="Delete heading" onClick={() => removeSection(i)}>✕</button>
+              <button className="btn-icon" aria-label="Delete heading" onClick={() => removeSection(i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
             <div className="divider" />
             <PointsList
@@ -95,7 +96,7 @@ export default function MySpace({ myspaceData, mutateMyspace }) {
           </div>
         ))
       ) : (
-        <p className="section-sub">No headings yet — add your first one above. 🌸</p>
+        <p className="section-sub">No headings yet — add your first one above.</p>
       )}
     </>
   );

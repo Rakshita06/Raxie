@@ -1184,7 +1184,7 @@ body::before {
   color: transparent;
 }
 .section-title::after {
-  content: "✦";
+  content: none;
   font-size: 1rem;
   color: var(--rose-soft);
   -webkit-text-fill-color: var(--rose-soft);
@@ -1321,7 +1321,7 @@ select.select:focus {
   opacity: 1;
 }
 .user-chip::before {
-  content: "♡ ";
+  content: none;
 }
 .nav-item {
   color: #8a4a66;
@@ -1556,7 +1556,7 @@ select.select:focus {
     0 8px 18px #b4507a30;
 }
 .page-inner::after {
-  content: "♡  Your personal space to plan, reflect and grow  ♡";
+  content: "Your personal space to plan, reflect and grow";
   display: block;
   text-align: center;
   font-family: Caveat, cursive;
@@ -1740,4 +1740,116 @@ html {
     top: auto;
     bottom: max(14px, env(safe-area-inset-bottom));
   }
+}
+
+/* ---- SVG icon system (replaces emojis) ---- */
+svg.lucide {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* page header: icon badge + title */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #fde6ee;
+  color: var(--rose-deep);
+  box-shadow: 0 0 0 1.5px #f6d6e0;
+}
+/* sidebar + home cards: crisp single-colour icons */
+.nav-item .ic,
+.quick-card .qi {
+  filter: none;
+  display: grid;
+  place-items: center;
+}
+.nav-item .ic {
+  width: 22px;
+  color: var(--rose-mid);
+}
+.nav-item.active .ic {
+  color: inherit;
+}
+.quick-card .qi {
+  color: var(--rose-deep);
+}
+.quick-card:hover .qi {
+  transform: scale(1.06);
+}
+.user-chip {
+  gap: 6px;
+}
+.user-chip svg {
+  color: var(--gold);
+}
+.hamburger-btn svg {
+  color: #fff;
+}
+.logout-btn {
+  justify-content: center;
+}
+/* list controls */
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
+}
+.btn-icon.with-icon {
+  display: inline-flex;
+  line-height: 1.2;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.point-item span.bullet {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose-mid);
+}
+.habit-del {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px;
+  vertical-align: middle;
+}
+.moved-ic {
+  color: var(--ink-soft);
+}
+.empty-ic {
+  color: var(--rose-mid);
+  margin-bottom: 8px;
+  display: grid;
+  place-items: center;
+}
+.gym-group-num svg,
+.gym-log-text svg {
+  color: var(--sage);
+  margin-left: 2px;
+}
+.gym-badge {
+  gap: 3px;
+}
+.year-picker .year-arrow {
+  display: inline-grid;
+  place-items: center;
+  padding: 8px 12px;
+}
+/* falling petals on the login screen are now line-art flowers */
+.petal {
+  color: var(--rose-soft);
+  line-height: 0;
 }

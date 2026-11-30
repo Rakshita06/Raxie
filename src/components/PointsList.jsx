@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CloseIcon } from "./icons";
 
 /** Editable bullet list with an "add" box. Edits commit on blur. */
 export default function PointsList({ points, onAdd, onUpdate, onDelete, placeholder, emptyText, small }) {
@@ -20,7 +21,7 @@ export default function PointsList({ points, onAdd, onUpdate, onDelete, placehol
       ) : (
         points.map((p, i) => (
           <div className="point-item" key={`${i}-${p}`}>
-            <span className="bullet">•</span>
+            <span className="bullet" aria-hidden="true" />
             <input
               className="txt-input"
               style={{ border: "2px solid var(--line)", borderRadius: 12, padding: "9px 12px" }}
@@ -29,7 +30,7 @@ export default function PointsList({ points, onAdd, onUpdate, onDelete, placehol
                 if (e.target.value !== p) onUpdate(i, e.target.value);
               }}
             />
-            <button className="btn-icon" onClick={() => onDelete(i)}>✕</button>
+            <button className="btn-icon" aria-label="Delete" onClick={() => onDelete(i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
           </div>
         ))
       )}

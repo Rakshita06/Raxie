@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MONTHS, longLabel, today } from "../../lib/dates";
 import { RUN_GOAL_KM, runGoalStatus } from "../../lib/gym";
 import { GYM_IMAGES } from "./images";
+import { BackIcon, CloseIcon } from "../../components/icons";
 
 /** Running: log kilometres for the selected date; tracked against its own 15 km monthly goal. */
 export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, onBack, onSave, onDelete }) {
@@ -21,7 +22,7 @@ export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, on
 
   return (
     <>
-      <button className="btn btn-ghost btn-sm" style={{ alignSelf: "flex-start" }} onClick={onBack}>← All workouts</button>
+      <button className="btn btn-ghost btn-sm with-icon" style={{ alignSelf: "flex-start" }} onClick={onBack}><BackIcon size={16} strokeWidth={2} aria-hidden="true" /> All workouts</button>
       <div className="gym-head">
         <span className="gym-thumb" aria-hidden="true" style={{ backgroundImage: `url(${GYM_IMAGES.Running})` }} />
         <div>
@@ -80,7 +81,7 @@ export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, on
         <p className="section-sub" style={{ marginBottom: 0 }}>
           {todayKm === undefined
             ? "Not logged for this day yet."
-            : `✓ ${todayKm} km logged for this day. Saving again replaces it.`}
+            : `${todayKm} km logged for this day. Saving again replaces it.`}
         </p>
       </div>
 
@@ -91,11 +92,11 @@ export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, on
             <div key={r.date} className="list-item">
               <span className="txt">{longLabel(r.date)}</span>
               <span style={{ fontWeight: 800, color: "var(--rose-deep)" }}>{r.km} km</span>
-              <button className="btn-icon" aria-label={`Delete run on ${r.date}`} onClick={() => onDelete(r.date)}>✕</button>
+              <button className="btn-icon" aria-label={`Delete run on ${r.date}`} onClick={() => onDelete(r.date)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
           ))
         ) : (
-          <p className="section-sub">No runs logged this month yet. 🏃‍♀️</p>
+          <p className="section-sub">No runs logged this month yet.</p>
         )}
       </div>
     </>

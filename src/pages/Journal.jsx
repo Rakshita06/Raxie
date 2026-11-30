@@ -2,6 +2,7 @@ import { useState } from "react";
 import PageHeader from "../components/PageHeader";
 import PointsList from "../components/PointsList";
 import { MONTHS } from "../lib/dates";
+import { CheckIcon, CloseIcon, JournalIcon, MovedIcon } from "../components/icons";
 
 const EMPTY_DAY = { todos: [], points: [] };
 
@@ -48,7 +49,7 @@ export default function Journal({ selectedDate, journalData, mutateJournal }) {
 
   return (
     <>
-      <PageHeader title="📔 Daily Journal">
+      <PageHeader icon={JournalIcon} title="Daily Journal">
         {MONTHS[month - 1]} {day}, {year} — change the date from Home.
       </PageHeader>
       <div className="card">
@@ -66,13 +67,13 @@ export default function Journal({ selectedDate, journalData, mutateJournal }) {
         {pending.length ? (
           pending.map((t) => (
             <div key={t.i} className="list-item">
-              <button className="round-check" onClick={() => toggle(t.i)} />
+              <button className="round-check" aria-label={`Mark "${t.text}" done`} onClick={() => toggle(t.i)} />
               <span className="txt">{t.text}</span>
-              <button className="btn-icon" onClick={() => remove(t.i)}>✕</button>
+              <button className="btn-icon" aria-label={`Delete "${t.text}"`} onClick={() => remove(t.i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
           ))
         ) : (
-          <p className="section-sub">Nothing pending — add a task above. ✏️</p>
+          <p className="section-sub">Nothing pending — add a task above.</p>
         )}
 
         <div className="divider" />
@@ -90,9 +91,9 @@ export default function Journal({ selectedDate, journalData, mutateJournal }) {
         {done.length ? (
           done.map((t) => (
             <div key={t.i} className="list-item done">
-              <button className="round-check on" onClick={() => toggle(t.i)}>✓</button>
+              <button className="round-check on" aria-label={`Mark "${t.text}" not done`} onClick={() => toggle(t.i)}><CheckIcon size={14} strokeWidth={3} aria-hidden="true" /></button>
               <span className="txt">{t.text}</span>
-              <button className="btn-icon" onClick={() => remove(t.i)}>✕</button>
+              <button className="btn-icon" aria-label={`Delete "${t.text}"`} onClick={() => remove(t.i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
           ))
         ) : (
@@ -105,9 +106,9 @@ export default function Journal({ selectedDate, journalData, mutateJournal }) {
             <span className="field-label">Moved to your To-Do List</span>
             {moved.map((t) => (
               <div key={t.i} className="list-item moved">
-                <span aria-hidden="true">↪</span>
+                <MovedIcon size={16} strokeWidth={2} aria-hidden="true" className="moved-ic" />
                 <span className="txt">{t.text}</span>
-                <button className="btn-icon" aria-label={`Remove "${t.text}"`} onClick={() => remove(t.i)}>✕</button>
+                <button className="btn-icon" aria-label={`Remove "${t.text}"`} onClick={() => remove(t.i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
               </div>
             ))}
           </>
@@ -118,7 +119,7 @@ export default function Journal({ selectedDate, journalData, mutateJournal }) {
         <span className="field-label">Today's entry</span>
         <PointsList
           points={points}
-          emptyText="No points yet — add your first one below. 🌸"
+          emptyText="No points yet — add your first one below."
           onAdd={(text) => update((d) => ({ ...d, points: [...(d.points || []), text] }))}
           onUpdate={(i, text) =>
             update((d) => {

@@ -38,7 +38,7 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       });
       toast(
         on
-          ? `Abs counted ✓ ${monthAbsCount({ ...gym.absDays, [selectedDate]: true }, year, month)} / ${ABS_GOAL} this month 💪`
+          ? `Abs counted: ${monthAbsCount({ ...gym.absDays, [selectedDate]: true }, year, month)} / ${ABS_GOAL} this month`
           : "Removed from your abs count",
       );
       return;
@@ -47,11 +47,11 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       if (on) g.log[selectedDate] = category;
       else if (g.log[selectedDate] === category) delete g.log[selectedDate];
     });
-    if (category === "Rest Day") toast(on ? "Rest day logged 😴" : "Rest day removed");
+    if (category === "Rest Day") toast(on ? "Rest day logged" : "Rest day removed");
     else
       toast(
         on
-          ? `Counted ✓ ${monthGymCounts({ ...gym.log, [selectedDate]: category }, year, month).total} / ${GYM_GOAL} this month 💪`
+          ? `Counted: ${monthGymCounts({ ...gym.log, [selectedDate]: category }, year, month).total} / ${GYM_GOAL} this month`
           : "Removed from your count",
       );
   }
@@ -66,7 +66,7 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
     edit((g) => {
       g.runs[selectedDate] = km;
     });
-    toast(`Run saved 🏃‍♀️ ${monthRunKm({ ...gym.runs, [selectedDate]: km }, year, month)} / ${RUN_GOAL_KM} km this month`);
+    toast(`Run saved: ${monthRunKm({ ...gym.runs, [selectedDate]: km }, year, month)} / ${RUN_GOAL_KM} km this month`);
   }
 
   function deleteRun(date) {
@@ -101,7 +101,7 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       const ex = g.exercises[category][index];
       if (ex) ex.weight = value;
     });
-    toast("Weight updated 💪");
+    toast("Weight updated");
   }
 
   function setMinutes(index, value) {
@@ -109,7 +109,7 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       const ex = g.exercises[category][index];
       if (ex) ex.minutes = value;
     });
-    toast("Minutes updated ⏱️");
+    toast("Minutes updated");
   }
 
   function deleteExercise(index) {

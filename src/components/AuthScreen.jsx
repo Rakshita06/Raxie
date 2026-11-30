@@ -1,5 +1,6 @@
 import { useState } from "react";
 import logo from "../assets/logo.png";
+import { FlowerIcon } from "./icons";
 
 export default function AuthScreen({ signUp, signIn, authError, setAuthError, authBusy }) {
   const [mode, setMode] = useState("login");
@@ -25,7 +26,7 @@ export default function AuthScreen({ signUp, signIn, authError, setAuthError, au
   return (
     <div className="auth-wrap">
       {["p1", "p2", "p3", "p4", "p5"].map((p) => (
-        <span key={p} className={`petal ${p}`}>🌸</span>
+        <span key={p} className={`petal ${p}`} aria-hidden="true"><FlowerIcon size="1em" strokeWidth={1.6} /></span>
       ))}
       <div className="auth-card">
         <div className="auth-logo"><img src={logo} alt="Raxie" /></div>

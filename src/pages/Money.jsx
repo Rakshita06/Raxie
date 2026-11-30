@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import MonthNav from "../components/MonthNav";
 import PageHeader from "../components/PageHeader";
 import { MONTHS, monthKey } from "../lib/dates";
+import { CloseIcon, MoneyIcon } from "../components/icons";
 
 const PAYMENT_METHODS = ["Credit Card", "Direct"];
 const DEFAULT_BUDGET = 25000;
@@ -28,7 +29,7 @@ export default function Money({ month, year, onMonth, onYear, moneyData, mutateM
   function saveBudget() {
     const n = Number(budgetDraft);
     update((m) => ({ ...m, budget: isNaN(n) ? DEFAULT_BUDGET : n }));
-    toast("Budget updated 💰");
+    toast("Budget updated");
   }
 
   function addExpense() {
@@ -48,7 +49,7 @@ export default function Money({ month, year, onMonth, onYear, moneyData, mutateM
 
   return (
     <>
-      <PageHeader title="💰 Money Management">
+      <PageHeader icon={MoneyIcon} title="Money Management">
         Track what you've spent for {MONTHS[month - 1]} {year}.
       </PageHeader>
       <div className="card">
@@ -111,7 +112,7 @@ export default function Money({ month, year, onMonth, onYear, moneyData, mutateM
                 {e.desc} <span style={{ opacity: 0.6, fontWeight: 600 }}>— {e.method}</span>
               </span>
               <span style={{ fontWeight: 800, color: "var(--rose-deep)" }}>₹{inr(e.amount)}</span>
-              <button className="btn-icon" onClick={() => removeExpense(i)}>✕</button>
+              <button className="btn-icon" aria-label={`Delete ${e.desc}`} onClick={() => removeExpense(i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
           ))
         ) : (

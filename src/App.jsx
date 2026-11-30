@@ -23,6 +23,7 @@ import WeeklyPlanner from "./pages/WeeklyPlanner";
 import YearlyCalendar from "./pages/YearlyCalendar";
 import YearlyPlanning from "./pages/YearlyPlanning";
 import YearlyReflection from "./pages/YearlyReflection";
+import { AdminIcon } from "./components/icons";
 
 const NOW = today();
 
@@ -63,7 +64,7 @@ export default function App() {
     setMonth(m);
   }, []);
 
-  /** Go to a view, remembering the current one so "← Back" can return to it. */
+  /** Go to a view, remembering the current one so "Back" can return to it. */
   const setView = (id) => {
     if (id === view) return;
     setHistory((h) => [...h, view]);
@@ -252,7 +253,9 @@ export default function App() {
               className="card"
               style={{ background: "var(--blush)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
             >
-              <span style={{ fontWeight: 800, color: "var(--rose-deep)" }}>🛡️ Admin mode — viewing {viewingName}'s data</span>
+              <span className="with-icon" style={{ fontWeight: 800, color: "var(--rose-deep)" }}>
+                <AdminIcon size={18} strokeWidth={2} aria-hidden="true" /> Admin mode — viewing {viewingName}'s data
+              </span>
               <button className="btn btn-primary btn-sm" onClick={exitAdminView}>Exit</button>
             </div>
           )}

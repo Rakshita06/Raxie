@@ -2,6 +2,7 @@ import { useState } from "react";
 import PageHeader from "../components/PageHeader";
 import { shortLabel } from "../lib/dates";
 import { getGlobalTodos, withGlobalTodos } from "../lib/todos";
+import { CheckIcon, CloseIcon, TodoIcon } from "../components/icons";
 
 const fromLabel = (from) => (from ? `from ${shortLabel(from)}` : null);
 
@@ -26,7 +27,7 @@ export default function Todos({ journalData, mutateJournal }) {
 
   return (
     <>
-      <PageHeader title="✅ To-Do List">
+      <PageHeader icon={TodoIcon} title="To-Do List">
         Things to do with no deadline. Unfinished to-dos from past days land here automatically.
       </PageHeader>
       <div className="card">
@@ -54,11 +55,11 @@ export default function Todos({ journalData, mutateJournal }) {
                 {t.text}
                 {t.from && <span className="todo-from">{fromLabel(t.from)}</span>}
               </span>
-              <button className="btn-icon" aria-label={`Delete "${t.text}"`} onClick={() => remove(t.i)}>✕</button>
+              <button className="btn-icon" aria-label={`Delete "${t.text}"`} onClick={() => remove(t.i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
           ))
         ) : (
-          <p className="section-sub">Nothing waiting — add something above. 🌿</p>
+          <p className="section-sub">Nothing waiting — add something above.</p>
         )}
         {done.length > 0 && (
           <>
@@ -66,12 +67,12 @@ export default function Todos({ journalData, mutateJournal }) {
             <span className="field-label">Done</span>
             {done.map((t) => (
               <div key={t.i} className="list-item done">
-                <button className="round-check on" aria-label={`Mark "${t.text}" not done`} onClick={() => toggle(t.i)}>✓</button>
+                <button className="round-check on" aria-label={`Mark "${t.text}" not done`} onClick={() => toggle(t.i)}><CheckIcon size={14} strokeWidth={3} aria-hidden="true" /></button>
                 <span className="txt">
                   {t.text}
                   {t.from && <span className="todo-from">{fromLabel(t.from)}</span>}
                 </span>
-                <button className="btn-icon" aria-label={`Delete "${t.text}"`} onClick={() => remove(t.i)}>✕</button>
+                <button className="btn-icon" aria-label={`Delete "${t.text}"`} onClick={() => remove(t.i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
               </div>
             ))}
           </>

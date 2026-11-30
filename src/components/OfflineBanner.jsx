@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { OfflineIcon } from "./icons";
 
 /** Small notice shown while the phone is offline (changes can't be saved until it reconnects). */
 export default function OfflineBanner() {
@@ -15,8 +16,8 @@ export default function OfflineBanner() {
   }, []);
   if (online) return null;
   return (
-    <div className="offline-banner" role="status">
-      📴 You're offline — changes can't be saved until you're back online.
+    <div className="offline-banner with-icon" role="status">
+      <OfflineIcon size={16} strokeWidth={2} aria-hidden="true" /> You're offline — changes can't be saved until you're back online.
     </div>
   );
 }
