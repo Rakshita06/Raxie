@@ -1908,3 +1908,17 @@ svg.lucide {
     font-size: 1.3rem;
   }
 }
+
+/* phones and tablets only */
+@media (max-width: 820px) {
+  .auth-wrap::before {
+    bottom: 40px;
+  }
+}
+
+/* desktop only */
+@media (min-width: 821px) {
+  .auth-wrap::before {
+    bottom: 40px;
+  }
+}
