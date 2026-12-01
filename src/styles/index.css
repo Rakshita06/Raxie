@@ -1922,3 +1922,16 @@ svg.lucide {
     bottom: 40px;
   }
 }
+
+@media (max-width: 820px) {
+  .sidebar {
+    height: 100vh;   /* fallback for older browsers */
+    height: 100dvh;  /* the real visible height on phones */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .logout-btn {
+    margin-bottom: 8px;
+  }
+}
