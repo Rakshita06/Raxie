@@ -38,17 +38,21 @@ export default function Home({
         <p>
           Today is {MONTHS[now.m - 1]} {now.d}, {now.y}. Here's your space to plan, reflect, and grow.
         </p>
-        <div className="hero-label">Choose a date</div>
-        <div className="hero-picker">
-          <button className="btn-icon" aria-label="Previous day" onClick={() => onShiftDate(-1)}><PrevIcon size={20} strokeWidth={2} aria-hidden="true" /></button>
-          <input
-            type="date"
-            className="input"
-            value={selectedDate}
-            onChange={(e) => onSetDate(e.target.value)}
-          />
-          <button className="btn-icon" aria-label="Next day" onClick={() => onShiftDate(1)}><NextIcon size={20} strokeWidth={2} aria-hidden="true" /></button>
-          {!isToday && <button className="btn btn-ghost btn-sm" onClick={onToday}>Today</button>}
+        <div className="hero-date-row">
+          <div className="hero-label">Choose a date</div>
+          <div className="hero-picker">
+            <button className="btn-icon" aria-label="Previous day" onClick={() => onShiftDate(-1)}><PrevIcon size={20} strokeWidth={2} aria-hidden="true" /></button>
+            <input
+              type="date"
+              className="input"
+              value={selectedDate}
+              onChange={(e) => onSetDate(e.target.value)}
+            />
+            <button className="btn-icon" aria-label="Next day" onClick={() => onShiftDate(1)}><NextIcon size={20} strokeWidth={2} aria-hidden="true" /></button>
+            <span className="hero-today-slot">
+              {!isToday && <button className="btn btn-ghost btn-sm" onClick={onToday}>Today</button>}
+            </span>
+          </div>
         </div>
       </div>
       <div className="quick-grid">

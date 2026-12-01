@@ -1374,10 +1374,10 @@ select.select:focus {
 .hero-card::after {
   content: "";
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 410px;
-  height: 267px;
+  right: -45px;
+  bottom: -50px;
+  width: 445px;
+  height: 290px;
   background: url(../assets/cat-hero-v8.png) right bottom/contain no-repeat;
   pointer-events: none;
 }
@@ -1611,27 +1611,6 @@ select.select:focus {
   .card {
     padding: 22px 18px;
   }
-  .exercise-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .exercise-row > .txt {
-    flex: none;
-  }
-  .exercise-controls {
-    width: 100%;
-    justify-content: flex-start;
-  }
-  .exercise-control {
-    flex: 1;
-    min-width: 0;
-  }
-  .exercise-control .weight-input {
-    width: min(78px, 100%) !important;
-  }
-  .exercise-delete {
-    margin-left: auto;
-  }
 }
 
 /* ---- round 2 tweaks ---- */
@@ -1690,29 +1669,23 @@ button.brand {
   height: auto;
   aspect-ratio: 1242 / 801;
   background: url(../assets/cat-hero-v8.png) center / 100% 100% no-repeat;
-  border-top-left-radius: 28px;
-  border-top: 2px solid #fff;
-  border-left: 2px solid #fff;
-  box-shadow: -4px -4px 14px #b4507a1a;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
 .auth-wrap::before {
   background: url(../assets/cat-wide-v8.png) center / 100% 100% no-repeat;
-  border-top-right-radius: 40px;
-  border-top: 2px solid #fff;
-  border-right: 2px solid #fff;
-  box-shadow: 4px -4px 18px #b4507a1a;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   box-sizing: border-box;
-}
-
-/* keep numeric exercise/run inputs a fixed width next to the main text input */
-.list-add input.weight-input,
-.list-item input.weight-input {
-  flex: none;
-  width: 96px;
-}
-.list-item input.weight-input {
-  width: 84px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* ---- PWA / phone polish ---- */
@@ -1847,51 +1820,91 @@ svg.lucide {
   padding: 2px;
   vertical-align: middle;
 }
-.moved-ic {
-  color: var(--ink-soft);
+.hero-date-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
 }
-.empty-ic {
-  color: var(--rose-mid);
-  margin-bottom: 8px;
-  display: grid;
-  place-items: center;
+.hero-date-row .hero-label {
+  width: auto;
+  margin-top: 0;
+  white-space: nowrap;
 }
-.gym-group-num svg,
-.gym-log-text svg {
-  color: var(--sage);
-  margin-left: 2px;
+.hero-date-row .hero-picker {
+  position: relative;
+  margin-top: 0;
+  flex-wrap: nowrap;
 }
-.gym-badge {
-  gap: 3px;
+.hero-today-slot {
+  display: inline-flex;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: auto;
+  justify-content: center;
 }
-.year-picker .year-arrow {
-  display: inline-grid;
-  place-items: center;
-  padding: 8px 12px;
+.hero-today-slot:empty {
+  display: none;
 }
-/* falling petals on the login screen are now line-art flowers */
-.petal {
-  color: var(--rose-soft);
-  line-height: 0;
-}
+
+/* ---- exercise table: kg / min as shared column headers ---- */
+.exercise-head,
 .exercise-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 64px 24px;
   align-items: center;
+  column-gap: 8px;
 }
-.exercise-row > .txt {
-  flex: 1 1 160px;
+.exercise-head {
+  /* match the row's border + padding so headers line up with the inputs */
+  padding: 10px calc(12px + 1.5px) 5px;
 }
-.exercise-controls {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  flex-shrink: 0;
+.exercise-head .unit {
+  justify-self: center;
 }
-.exercise-control {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.exercise-row .weight-input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px;
 }
 .exercise-delete {
-  flex-shrink: 0;
+  justify-self: end;
+}
+
+/* ---- home page: stop the page growing wider than the phone ---- */
+.shell {
+  overflow-x: hidden;
+}
+.page {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 520px) {
+  /* stack the label above the picker and let the date input flex */
+  .hero-date-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hero-date-row .hero-picker {
+    width: 100%;
+  }
+  .hero-picker .input {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* keep two cards per row on a phone */
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .quick-card {
+    padding: 14px;
+  }
+  .quick-card h3 {
+    font-size: 1.3rem;
+  }
 }

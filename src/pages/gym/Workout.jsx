@@ -38,8 +38,11 @@ export default function Workout({
         <div>
           <h2 className="section-title">{category}</h2>
           <p className="section-sub">
-            {longLabel(dateStr)}
-            {lastTrained ? ` · Last trained ${longLabel(lastTrained)}` : ""} · {monthCount} / {goal} this month
+            <span style={{ display: "block" }}>{longLabel(dateStr)}</span>
+            {lastTrained && (
+              <span style={{ display: "block" }}>Last trained {longLabel(lastTrained)}</span>
+            )}
+            <span style={{ display: "block" }}>{monthCount} / {goal} this month</span>
           </p>
         </div>
       </div>
@@ -49,27 +52,27 @@ export default function Workout({
           Your exercises, weights &amp; time <span style={{ textTransform: "none", fontWeight: 600 }}>(minutes optional)</span>
         </span>
         {exercises.length ? (
-          exercises.map((ex, i) => (
-            <div key={ex.name} className="list-item exercise-row">
-              <span className="txt">{ex.name}</span>
-              <div className="exercise-controls">
-                <div className="exercise-control">
-                  <NumberInput value={ex.weight} placeholder="kg" label="Weight in kg" onCommit={(v) => onSetWeight(i, v)} />
-                  <span className="unit">kg</span>
-                </div>
-                <div className="exercise-control">
-                  <NumberInput
-                    value={ex.minutes === undefined ? "" : ex.minutes}
-                    placeholder="min"
-                    label="Duration in minutes (optional)"
-                    onCommit={(v) => onSetMinutes(i, v)}
-                  />
-                  <span className="unit">min</span>
-                </div>
+          <>
+            <div className="exercise-head" aria-hidden="true">
+              <span />
+              <span className="unit">kg</span>
+              <span className="unit">min</span>
+              <span />
+            </div>
+            {exercises.map((ex, i) => (
+              <div key={ex.name} className="list-item exercise-row">
+                <span className="txt">{ex.name}</span>
+                <NumberInput value={ex.weight} placeholder="–" label={`${ex.name} weight in kg`} onCommit={(v) => onSetWeight(i, v)} />
+                <NumberInput
+                  value={ex.minutes === undefined ? "" : ex.minutes}
+                  placeholder="–"
+                  label={`${ex.name} duration in minutes (optional)`}
+                  onCommit={(v) => onSetMinutes(i, v)}
+                />
                 <button className="btn-icon exercise-delete" aria-label={`Delete ${ex.name}`} onClick={() => onDelete(i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
               </div>
-            </div>
-          ))
+            ))}
+          </>
         ) : (
           <p className="section-sub">No exercises yet for {category} — add your first one below.</p>
         )}
