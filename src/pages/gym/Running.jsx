@@ -5,7 +5,7 @@ import { GYM_IMAGES } from "./images";
 import { BackIcon, CloseIcon } from "../../components/icons";
 
 /** Running: log kilometres for the selected date; tracked against its own 15 km monthly goal. */
-export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, onBack, onSave, onDelete }) {
+export default function Running({ dateStr, runs, paces, monthKm, monthRuns, lastRun, onBack, onSave, onDelete }) {
   const [year, month] = dateStr.split("-").map(Number);
   const todayKm = runs[dateStr];
   const [draft, setDraft] = useState(todayKm === undefined ? "" : String(todayKm));
@@ -13,12 +13,24 @@ export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, on
     setDraft(todayKm === undefined ? "" : String(todayKm));
   }, [dateStr, todayKm]);
 
+  const todayPace = paces[dateStr];
+  const [paceDraft, setPaceDraft] = useState(todayPace || "");
+  useEffect(() => {
+    setPaceDraft(todayPace || "");
+  }, [dateStr, todayPace]);
+
   const pct = Math.min(100, Math.round((monthKm / RUN_GOAL_KM) * 100));
   const reached = monthKm >= RUN_GOAL_KM;
 
   function submit() {
-    onSave(draft);
+    onSave(draft, paceDraft);
   }
+  const onEnter = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      submit();
+    }
+  };
 
   return (
     <>
@@ -63,14 +75,19 @@ export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, on
             aria-label="Distance in kilometres"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                submit();
-              }
-            }}
+            onKeyDown={onEnter}
           />
           <span className="unit">km</span>
+          <input
+            className="input weight-input"
+            type="text"
+            placeholder="6:30"
+            aria-label="Pace in minutes per kilometre (optional)"
+            value={paceDraft}
+            onChange={(e) => setPaceDraft(e.target.value)}
+            onKeyDown={onEnter}
+          />
+          <span className="unit">min/km</span>
           <button className="btn btn-primary btn-sm" onClick={submit}>
             {todayKm === undefined ? "Add run" : "Update run"}
           </button>
@@ -81,7 +98,7 @@ export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, on
         <p className="section-sub" style={{ marginBottom: 0 }}>
           {todayKm === undefined
             ? "Not logged for this day yet."
-            : `${todayKm} km logged for this day. Saving again replaces it.`}
+            : `${todayKm} km${todayPace ? ` at ${todayPace} /km` : ""} logged for this day. Saving again replaces it.`}
         </p>
       </div>
 
@@ -91,7 +108,7 @@ export default function Running({ dateStr, runs, monthKm, monthRuns, lastRun, on
           monthRuns.map((r) => (
             <div key={r.date} className="list-item">
               <span className="txt">{longLabel(r.date)}</span>
-              <span style={{ fontWeight: 800, color: "var(--rose-deep)" }}>{r.km} km</span>
+              <span style={{ fontWeight: 800, color: "var(--rose-deep)" }}>{r.km} km{paces[r.date] ? ` · ${paces[r.date]} /km` : ""}</span>
               <button className="btn-icon" aria-label={`Delete run on ${r.date}`} onClick={() => onDelete(r.date)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
             </div>
           ))

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { today } from "../lib/dates";
 import {
   ABS_GOAL, GYM_GOAL, RUNNING, RUN_GOAL_KM, lastAbsDay, lastRunDay, lastTrained, monthAbsCount, monthGymCounts,
-  monthRunKm, monthRuns, normalizeGym,
+  PACE_RE,monthRunKm, monthRuns, normalizeGym,
 } from "../lib/gym";
 import GymOverview from "./gym/GymOverview";
 import RestDay from "./gym/RestDay";
@@ -56,15 +56,22 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       );
   }
 
-  function saveRun(rawKm) {
+  function saveRun(rawKm, rawPace = "") {
     const text = String(rawKm).trim();
     const km = Number(text);
     if (text === "" || Number.isNaN(km) || km <= 0) {
       toast("Enter the distance in km (more than 0)");
       return;
     }
+    const pace = String(rawPace).trim();
+    if (pace && !PACE_RE.test(pace)) {
+      toast("Pace should look like 6:30 (minutes:seconds per km)");
+      return;
+    }
     edit((g) => {
       g.runs[selectedDate] = km;
+      if (pace) g.paces[selectedDate] = pace;
+      else delete g.paces[selectedDate];
     });
     toast(`Run saved: ${monthRunKm({ ...gym.runs, [selectedDate]: km }, year, month)} / ${RUN_GOAL_KM} km this month`);
   }
@@ -72,6 +79,7 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
   function deleteRun(date) {
     edit((g) => {
       delete g.runs[date];
+      delete g.paces[date];
     });
     toast("Run removed");
   }
@@ -150,6 +158,7 @@ export default function Gym({ selectedDate, gymData, mutateGym, toast }) {
       <Running
         dateStr={selectedDate}
         runs={gym.runs}
+        paces={gym.paces}
         monthKm={runKm}
         monthRuns={monthRuns(gym.runs, year, month)}
         lastRun={lastRunDay(gym.runs, selectedDate)}

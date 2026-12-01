@@ -2,6 +2,8 @@ export const MUSCLE_GROUPS = ["Back & Biceps", "Chest & Triceps", "Shoulders", "
 export const EXERCISE_CATEGORIES = [...MUSCLE_GROUPS, "Abs"];
 export const RUNNING = "Running";
 export const RUN_GOAL_KM = 15;
+/** Pace is typed as minutes:seconds per km, e.g. 6:30 */
+export const PACE_RE = /^\d{1,2}:[0-5]\d$/;
 /** Cards shown on the gym screen, in order. Running has its own km counter; Rest Day is never counted. */
 export const GRID_CATEGORIES = [...EXERCISE_CATEGORIES, RUNNING, "Rest Day"];
 export const ALL_CATEGORIES = GRID_CATEGORIES;
@@ -23,11 +25,18 @@ export function normalizeGym(raw) {
   const log = {};
   const absDays = {};
   const runs = {};
+  const paces = {};
   const src = raw && typeof raw === "object" ? raw : {};
   if (src.runs && typeof src.runs === "object") {
     Object.keys(src.runs).forEach((d) => {
       const km = Number(src.runs[d]);
       if (DATE_KEY.test(d) && km > 0) runs[d] = km;
+    });
+  }
+  if (src.paces && typeof src.paces === "object") {
+    Object.keys(src.paces).forEach((d) => {
+      const pace = String(src.paces[d]);
+      if (DATE_KEY.test(d) && PACE_RE.test(pace)) paces[d] = pace;
     });
   }
 
@@ -48,7 +57,7 @@ export function normalizeGym(raw) {
         if (src.absDays[d]) absDays[d] = true;
       });
     }
-    return { exercises, log, absDays, runs };
+    return { exercises, log, absDays, runs, paces };
   }
 
   // Legacy per-date format.
@@ -73,7 +82,7 @@ export function normalizeGym(raw) {
         }
       });
     });
-  return { exercises, log, absDays, runs };
+  return { exercises, log, absDays, runs, paces };
 }
 
 /** Most recent logged date before `beforeDate` for a given category. */

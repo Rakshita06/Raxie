@@ -1935,3 +1935,9 @@ svg.lucide {
     margin-bottom: 8px;
   }
 }
+
+.list-add .unit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
