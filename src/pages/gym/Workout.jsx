@@ -50,18 +50,24 @@ export default function Workout({
         </span>
         {exercises.length ? (
           exercises.map((ex, i) => (
-            <div key={ex.name} className="list-item">
+            <div key={ex.name} className="list-item exercise-row">
               <span className="txt">{ex.name}</span>
-              <NumberInput value={ex.weight} placeholder="kg" label="Weight in kg" onCommit={(v) => onSetWeight(i, v)} />
-              <span className="unit">kg</span>
-              <NumberInput
-                value={ex.minutes === undefined ? "" : ex.minutes}
-                placeholder="min"
-                label="Duration in minutes (optional)"
-                onCommit={(v) => onSetMinutes(i, v)}
-              />
-              <span className="unit">min</span>
-              <button className="btn-icon" aria-label={`Delete ${ex.name}`} onClick={() => onDelete(i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
+              <div className="exercise-controls">
+                <div className="exercise-control">
+                  <NumberInput value={ex.weight} placeholder="kg" label="Weight in kg" onCommit={(v) => onSetWeight(i, v)} />
+                  <span className="unit">kg</span>
+                </div>
+                <div className="exercise-control">
+                  <NumberInput
+                    value={ex.minutes === undefined ? "" : ex.minutes}
+                    placeholder="min"
+                    label="Duration in minutes (optional)"
+                    onCommit={(v) => onSetMinutes(i, v)}
+                  />
+                  <span className="unit">min</span>
+                </div>
+                <button className="btn-icon exercise-delete" aria-label={`Delete ${ex.name}`} onClick={() => onDelete(i)}><CloseIcon size={16} strokeWidth={2} aria-hidden="true" /></button>
+              </div>
             </div>
           ))
         ) : (

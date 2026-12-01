@@ -1611,6 +1611,27 @@ select.select:focus {
   .card {
     padding: 22px 18px;
   }
+  .exercise-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exercise-row > .txt {
+    flex: none;
+  }
+  .exercise-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .exercise-control {
+    flex: 1;
+    min-width: 0;
+  }
+  .exercise-control .weight-input {
+    width: min(78px, 100%) !important;
+  }
+  .exercise-delete {
+    margin-left: auto;
+  }
 }
 
 /* ---- round 2 tweaks ---- */
@@ -1852,4 +1873,25 @@ svg.lucide {
 .petal {
   color: var(--rose-soft);
   line-height: 0;
+}
+.exercise-row {
+  align-items: center;
+}
+.exercise-row > .txt {
+  flex: 1 1 160px;
+}
+.exercise-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.exercise-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.exercise-delete {
+  flex-shrink: 0;
 }
